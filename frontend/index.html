@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能助理对话系统 - AI Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+</head>
+<body>
+  <div class="container">
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>🤖 智能助理系统</h2>
+        <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">AI Assistant System</p>
+        <a href="config.html" target="_blank" style="display: block; margin-top: 10px; padding: 8px 12px; background: rgba(255,255,255,0.15); border-radius: 6px; color: white; text-decoration: none; font-size: 0.9rem; text-align: center; transition: background 0.3s ease;">
+          ⚙️ 打开配置中心
+        </a>
+      </div>
+      
+      <div class="config-section">
+        <h3>⚙️ 系统配置</h3>
+        <div class="config-item">
+          <label>🤖 Anthropic Claude API密钥:</label>
+          <input type="password" id="anthropic-api-key" placeholder="sk-ant-...">
+        </div>
+        <div class="config-item">
+          <label>🌐 Claude API端点:</label>
+          <input type="url" id="anthropic-api-endpoint" value="https://api.anthropic.com/v1/messages">
+        </div>
+        <div class="config-item">
+          <label>🧠 Claude 模型:</label>
+          <input type="text" id="anthropic-model" placeholder="claude-3-5-sonnet-20241022, claude-3-opus-20240229, etc.">
+        </div>
+        <button id="test-anthropic-btn" class="btn-secondary">🔍 测试Claude API</button>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid rgba(255,255,255,0.2);">
+        <div class="config-item">
+          <label>🔑 通用API密钥:</label>
+          <input type="password" id="generic-api-key" placeholder="sk-...">
+        </div>
+        <div class="config-item">
+          <label>🌐 通用API端点:</label>
+          <input type="url" id="generic-api-endpoint" placeholder="https://api.example.com/v1">
+        </div>
+        <div class="config-item">
+          <label>🧠 通用模型名称:</label>
+          <input type="text" id="generic-model" placeholder="gpt-4, qwen-max, etc.">
+        </div>
+        <button id="test-generic-btn" class="btn-secondary">🔍 测试通用API</button>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid rgba(255,255,255,0.2);">
+        <div class="config-item">
+          <label>🔍 智谱MCP服务:</label>
+          <input type="checkbox" id="zhipu-mcp-enabled">
+          <span>启用</span>
+        </div>
+        <div class="config-item">
+          <label>📍 MCP端点:</label>
+          <input type="url" id="zhipu-mcp-endpoint" value="http://localhost:8000">
+        </div>
+        <div class="config-item">
+          <label>钉钉机器人:</label>
+          <input type="checkbox" id="dingtalk-enabled">
+          <span>启用</span>
+        </div>
+        <button id="save-config-btn" class="btn-primary">💾 保存配置</button>
+      </div>
+      
+      <div class="memory-section">
+        <h3>🧠 记忆系统</h3>
+        <div class="memory-stats">
+          <p>短期记忆: <span id="short-term-count">0</span></p>
+          <p>今日对话: <span id="today-count">0</span></p>
+          <p>长期记忆: <span id="long-term-count">0</span></p>
+        </div>
+        <button id="summarize-btn" class="btn-secondary">📋 总结今日对话</button>
+      </div>
+    </div>
+    
+    <!-- 主聊天区域 -->
+    <div class="main-content">
+      <div class="chat-header">
+        <h1>💬 智能助理对话</h1>
+        <div class="status-indicator">
+          <span id="connection-status">●</span>
+          <span id="status-text">已连接</span>
+        </div>
+      </div>
+      
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <!-- 消息将在这里动态添加 -->
+          <div class="welcome-message">
+            <div class="message bot-message">
+              <div class="avatar">🤖</div>
+              <div class="content">
+                <h3 style="margin: 0 0 10px 0; color: #4361ee;">您好！我是智能助理</h3>
+                <p>已启用先进记忆系统，为您提供个性化服务。</p>
+                <p><strong>我能为您做什么？</strong></p>
+                <ul>
+                  <li>🤖 通过多种AI模型与您对话</li>
+                  <li>🔍 接入智谱MCP服务实现搜索、分析等功能</li>
+                  <li>🧠 记录和管理对话记忆，提供上下文感知服务</li>
+                  <li>🎵 支持语音识别与合成，解放您的双手</li>
+                  <li>🖼️ 处理图片、视频等多媒体内容</li>
+                  <li>🔗 接入钉钉等协作平台</li>
+                </ul>
+                <p>请在侧边栏配置您的API密钥以开始对话。</p>
+                <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #4361ee;">
+                  <strong>💡 提示:</strong> 点击下方的 <strong>🎤</strong> 按钮可以使用语音输入，回复将自动语音播报。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="input-area">
+          <div class="input-toolbar">
+            <button id="text-mode" class="tool-btn active" title="文本模式">📝</button>
+            <button id="voice-mode" class="tool-btn" title="语音模式">🎤</button>
+            <button id="image-upload" class="tool-btn" title="上传图片">🖼️</button>
+            <button id="video-upload" class="tool-btn" title="上传视频">🎥</button>
+          </div>
+          
+          <div class="input-container">
+            <textarea 
+              id="message-input" 
+              placeholder="输入消息... (支持 Enter 发送, Shift+Enter 换行)" 
+              rows="1"
+            ></textarea>
+            <button id="send-btn" class="send-btn">➤</button>
+          </div>
+          
+          <div class="attachment-preview" id="attachment-preview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
